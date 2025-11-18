@@ -1,9 +1,9 @@
-import { resendClient, sender } from "../lib/resend.js";
+import resend, { sender } from "../lib/resend.js";
 import { createWelcomeEmailTemplate } from "../emails/emailTemplates.js";
 
 export const sendWelcomeEmail = async (email, name, clientURL) => {
-  const { data, error } = await resendClient.emails.send({
-    from: `${sender.name} <${sender.email}>`,
+  const { data, error } = await resend.emails.send({
+    from: `${sender}`,
     to: email,
     subject: "Welcome to Chatify!",
     html: createWelcomeEmailTemplate(name, clientURL),
